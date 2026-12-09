@@ -9,11 +9,17 @@ USYEI Monitor is a polished offline-first Android Flutter MVP for UPSHIFT Youth 
 - Student list with search, Active/Inactive filters, CSV import, QR codes and actions.
 - Student profile with attendance summary and QR code.
 - Attendance history with date selection, search, Present/Absent filters, manual toggle and CSV export.
-- Symmetrical 3-item bottom navigation: Dashboard, Students, Attendance.
+- Symmetrical bottom navigation with Dashboard, Students, central QR Scan, and Attendance.
+- Programs management for creating and editing initiative programs.
+- Activities & Outcomes log for recording sessions, achievements, challenges and notes.
+- Date-range attendance reports with CSV export.
+- App Information screen with shareable app description and feature list.
 - Centered Scan QR floating action for quick attendance from any main section.
 - Navigation drawer for secondary actions and PIN change.
 - Branded splash/loading screen showing the USYEI logo and “Powered by Kephy Tech”.
 - Old generated Flutter widget test removed so it cannot block the Codemagic APK build.
+
+Secondary features are available from the navigation drawer so the main navigation remains simple and symmetrical.
 
 ## Codemagic
 
