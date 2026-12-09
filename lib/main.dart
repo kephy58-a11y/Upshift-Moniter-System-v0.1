@@ -10,6 +10,8 @@ Future<void> main() async {
   await Hive.openBox('students');
   await Hive.openBox('attendance');
   await Hive.openBox('settings');
+  await Hive.openBox('programs');
+  await Hive.openBox('activities');
   runApp(const UseyiMonitorApp());
 }
 
