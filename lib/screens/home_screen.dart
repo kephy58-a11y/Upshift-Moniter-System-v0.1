@@ -10,6 +10,10 @@ import 'attendance_sheet_screen.dart';
 import 'lock_screen.dart';
 import 'scanner_screen.dart';
 import 'students_screen.dart';
+import 'programs_screen.dart';
+import 'activities_screen.dart';
+import 'reports_screen.dart';
+import 'app_info_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -126,6 +130,22 @@ class _HomeScreenState extends State<HomeScreen> {
             _drawerTile(Icons.fact_check_rounded, 'Attendance Sheet', () {
               Navigator.pop(context);
               Navigator.push(context, MaterialPageRoute(builder: (_) => const AttendanceSheetScreen()));
+            }),
+            _drawerTile(Icons.folder_special_rounded, 'Programs', () {
+              Navigator.pop(context);
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ProgramsScreen()));
+            }),
+            _drawerTile(Icons.event_note_rounded, 'Activities & Outcomes', () {
+              Navigator.pop(context);
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ActivitiesScreen()));
+            }),
+            _drawerTile(Icons.assessment_rounded, 'Reports', () {
+              Navigator.pop(context);
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsScreen()));
+            }),
+            _drawerTile(Icons.info_outline_rounded, 'App Information & Share', () {
+              Navigator.pop(context);
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const AppInfoScreen()));
             }),
             const Divider(height: 24),
             _drawerTile(Icons.lock_reset_rounded, 'Change Staff PIN', () { Navigator.pop(context); _changePin(); }),
