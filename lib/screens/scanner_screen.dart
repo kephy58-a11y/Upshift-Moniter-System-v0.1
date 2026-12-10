@@ -68,19 +68,159 @@ class _ScannerScreenState extends State<ScannerScreen> with WidgetsBindingObserv
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white, title: const Text('Scan Student', style: TextStyle(fontWeight: FontWeight.w900)), actions: [IconButton(tooltip: 'Flashlight', icon: Icon(torchOn ? Icons.flash_on_rounded : Icons.flash_off_rounded), onPressed: toggleTorch)]),
-      body: Stack(children: [
-        Positioned.fill(child: MobileScanner(controller: controller, onDetect: (capture) { if (locked) return; for (final barcode in capture.barcodes) { final value = barcode.rawValue; if (value != null && value.trim().isNotEmpty) { handleCode(value); break; } } }, errorBuilder: (context, error) => Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.no_photography_rounded, color: Colors.white, size: 60), const SizedBox(height: 15), const Text('Camera could not be started', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)), const SizedBox(height: 8), const Text('Allow camera permission for USYEI Monitor and try again.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70)), const SizedBox(height: 18), FilledButton.icon(onPressed: () => controller.start(), icon: const Icon(Icons.refresh_rounded), label: const Text('Try again'))])))),
-        Center(child: SizedBox(width: 285, height: 285, child: CustomPaint(painter: _ScannerCornersPainter()))),
-        Positioned(top: 25, left: 20, right: 20, child: Center(child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8), decoration: BoxDecoration(color: Colors.black.withValues(alpha: .55), borderRadius: BorderRadius.circular(30)), child: const Text('Align the QR code inside the frame', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12))))),
-        Positioned(left: 18, right: 18, bottom: 22, child: Container(padding: const EdgeInsets.all(18), decoration: BoxDecoration(color: Colors.black.withValues(alpha: .78), borderRadius: BorderRadius.circular(24)), child: Column(children: [
-          Icon(lastStudent != null && message == 'Attendance recorded' ? Icons.check_circle_rounded : Icons.qr_code_scanner_rounded, color: lastStudent != null ? AppColors.present : Colors.white, size: 34),
-          const SizedBox(height: 8), Text(message, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900)),
-          if (lastStudent != null) ...[const SizedBox(height: 4), Text('${lastStudent!.name} • ${lastStudent!.id}', textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 12))],
-        ]))),
-      ]),
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        title: const Text(
+          'Scan Student',
+          style: TextStyle(fontWeight: FontWeight.w900),
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Flashlight',
+            icon: Icon(
+              torchOn ? Icons.flash_on_rounded : Icons.flash_off_rounded,
+            ),
+            onPressed: toggleTorch,
+          ),
+        ],
+      ),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: MobileScanner(
+              controller: controller,
+              onDetect: (capture) {
+                if (locked) return;
+                for (final barcode in capture.barcodes) {
+                  final value = barcode.rawValue;
+                  if (value != null && value.trim().isNotEmpty) {
+                    handleCode(value);
+                    break;
+                  }
+                }
+              },
+              errorBuilder: (context, error) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.no_photography_rounded,
+                          color: Colors.white,
+                          size: 60,
+                        ),
+                        const SizedBox(height: 15),
+                        const Text(
+                          'Camera could not be started',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Allow camera permission for USYEI Monitor and try again.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                        const SizedBox(height: 18),
+                        FilledButton.icon(
+                          onPressed: () => controller.start(),
+                          icon: const Icon(Icons.refresh_rounded),
+                          label: const Text('Try again'),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          Center(
+            child: SizedBox(
+              width: 285,
+              height: 285,
+              child: CustomPaint(painter: _ScannerCornersPainter()),
+            ),
+          ),
+          Positioned(
+            top: 25,
+            left: 20,
+            right: 20,
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: .55),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: const Text(
+                  'Align the QR code inside the frame',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 18,
+            right: 18,
+            bottom: 22,
+            child: Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: .78),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Column(
+                children: [
+                  Icon(
+                    lastStudent != null && message == 'Attendance recorded'
+                        ? Icons.check_circle_rounded
+                        : Icons.qr_code_scanner_rounded,
+                    color: lastStudent != null ? AppColors.present : Colors.white,
+                    size: 34,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  if (lastStudent != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      '${lastStudent!.name} • ${lastStudent!.id}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
+
 }
 
 class _ScannerCornersPainter extends CustomPainter {

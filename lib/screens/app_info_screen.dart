@@ -28,7 +28,7 @@ Version 1.1.0
 
   Future<void> _share(BuildContext context) async {
     await SharePlus.instance.share(
-      const ShareParams(
+      ShareParams(
         text: _shareText,
         subject: 'USYEI Monitor - App Information',
       ),
