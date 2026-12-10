@@ -47,6 +47,9 @@ workflows:
       - name: Install packages
         script: flutter pub get
 
+      - name: Generate USYEI app launcher icon
+        script: dart run flutter_launcher_icons
+
       - name: Check Dart code
         script: flutter analyze lib --no-fatal-warnings --no-fatal-infos
 
