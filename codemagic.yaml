@@ -41,6 +41,9 @@ workflows:
           manifest.write_text(text)
           PY
 
+      - name: Clean previous build outputs
+        script: flutter clean
+
       - name: Install packages
         script: flutter pub get
 
